@@ -210,7 +210,7 @@
 </head>
 <body>
 
-  <!-- Full Screen Key Lock Overlay (Sirf yahan aapka Telegram Join option hai) -->
+  <!-- Full Screen Key Lock Overlay -->
   <div id="keyLockScreen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#0b0d0e; z-index:99999; align-items:center; justify-content:center; padding:16px;">
     <div style="background:#121517; border:1px solid #22272b; border-radius:18px; padding:26px; max-width:400px; width:100%; text-align:center; box-shadow: 0 10px 30px rgba(0,0,0,0.8);">
       <div style="width:50px; height:50px; background:#162032; border:1px solid #23334d; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:Georgia, serif; font-weight:bold; font-size:24px; color:#f59e0b; margin:0 auto 14px;">A</div>
@@ -221,19 +221,21 @@
       
       <button onclick="verifyKey()" style="width:100%; background:#16a34a; color:#fff; border:none; padding:13px; border-radius:10px; font-weight:bold; font-size:15px; cursor:pointer; margin-bottom:10px;">Unlock Website</button>
       
-      <a href="https://link.vipshort.in/KZrcdQ" target="_blank" style="display:block; width:100%; background:#2563eb; color:#fff; text-decoration:none; padding:13px; border-radius:10px; font-weight:bold; font-size:15px; box-sizing:border-box; margin-bottom:10px;">Generate Key (24 Hours)</a>
+      <a href="https://vipshort.in" target="_blank" style="display:block; width:100%; background:#2563eb; color:#fff; text-decoration:none; padding:13px; border-radius:10px; font-weight:bold; font-size:15px; box-sizing:border-box; margin-bottom:10px;">Generate Key (24 Hours)</a>
       
-      <!-- Sirf Aapka Telegram Join Button -->
       <a href="https://t.me" target="_blank" rel="noopener noreferrer" style="display:block; width:100%; background:#0284c7; color:#fff; text-decoration:none; padding:12px; border-radius:10px; font-weight:bold; font-size:14px; box-sizing:border-box;">Join Telegram Channel (@pandey7406)</a>
     </div>
   </div>
 
-  <!-- In-App Website Viewer (External Popups aur Telegram Links Blocked) -->
+  <!-- In-App Website Viewer with External Fallback -->
   <div id="inAppViewer" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#0b0d0e; z-index:99990; flex-direction:column;">
-    <div style="display:flex; align-items:center; justify-content:space-between; padding:12px 16px; background:#121517; border-bottom:1px solid #22272b;">
-      <button onclick="closeViewer()" style="background:#dc2626; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:bold; font-size:13px; cursor:pointer;">← Back</button>
-      <span id="viewerTitle" style="font-size:14px; font-weight:bold; color:#f59e0b;">Abhishek Edu Hub</span>
-      <div style="width:60px;"></div>
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:#121517; border-bottom:1px solid #22272b; gap:8px;">
+      <button onclick="closeViewer()" style="background:#dc2626; color:#fff; border:none; padding:8px 12px; border-radius:8px; font-weight:bold; font-size:12px; cursor:pointer;">← Back</button>
+      <span id="viewerTitle" style="font-size:13px; font-weight:bold; color:#f59e0b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Abhishek Edu Hub</span>
+      <a id="externalOpenBtn" href="#" target="_blank" style="background:#2563eb; color:#fff; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:bold; font-size:12px; white-space:nowrap;">Open Outside ↗</a>
+    </div>
+    <div style="background:#162032; color:#93c5fd; font-size:11px; text-align:center; padding:6px;">
+      Agar page load na ho, toh upar <b>"Open Outside ↗"</b> par click karein.
     </div>
     <iframe id="viewerFrame" src="" sandbox="allow-scripts allow-same-origin allow-forms allow-fullscreen" style="width:100%; flex:1; border:none; background:#fff;"></iframe>
   </div>
@@ -264,7 +266,7 @@
   <!-- Server Cards Grid -->
   <main class="grid">
 
-  <!-- 1. RWA Main -->
+    <!-- 1. RWA Main -->
     <div class="card">
       <div class="card-tags">
         <span class="tag-popular">Popular</span>
@@ -552,77 +554,57 @@
       <h3>Career Will Server 2</h3>
       <div class="card-sub">TEST MODE • FREE</div>
       <a href="http://cw.studybeepro.site/" target="_blank" class="open-btn">Open - FREE</a>
-  </div>  
+    </div>
+    
   </main>
 
   <!-- Footer -->
   <footer class="footer">
-    Open - FREE dabao aur testing popup dekho • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
+    Open - FREE dabao aur padhai shuru karo • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
   </footer>
-<script>
-  window.addEventListener('DOMContentLoaded', function() {
-    const savedTime = localStorage.getItem('eduHubUnlockedTime');
-    const now = new Date().getTime();
-    
-    if (!savedTime || (now - savedTime >= 86400000)) {
-      document.getElementById('keyLockScreen').style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
-  });
 
-  function verifyKey() {
-    const userKey = document.getElementById('keyInput').value.trim().toUpperCase();
-    
-    // Check karein ki key pehle use toh nahi ho chuki (One-time use per device)
-    const usedKeys = JSON.parse(localStorage.getItem('usedEduKeys') || "[]");
-    if (usedKeys.includes(userKey)) {
-      alert("Yeh key pehle hi use ho chuki hai! Kripya nayi key generate karein.");
-      return;
-    }
-
-    // Unique Key Pattern Verification: ABHI-XXXX-YYYZZ
-    const parts = userKey.split('-');
-    if (parts.length === 3 && parts[0] === "ABHI" && parts[1].length === 4 && parts[2].length >= 4) {
-      const numPart = parseInt(parts[2].slice(0, -2)); // Aakhri 2 letters hatakar number nikalein
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      const savedTime = localStorage.getItem('eduHubUnlockedTime');
+      const now = new Date().getTime();
       
-      // Secret formula check (7 se divide hona chahiye aur valid range mein hona chahiye)
-      if (!isNaN(numPart) && numPart % 7 === 0 && numPart >= 70 && numPart <= 490) {
-        usedKeys.push(userKey);
-        localStorage.setItem('usedEduKeys', JSON.stringify(usedKeys));
-        localStorage.setItem('eduHubUnlockedTime', new Date().getTime());
-        
-        document.getElementById('keyLockScreen').style.display = 'none';
-        document.body.style.overflow = 'auto';
-        alert("Unique Key Verified! Ab aap 24 ghante tak sabhi batches use kar sakte hain.");
+      if (!savedTime || (now - savedTime >= 86400000)) {
+        document.getElementById('keyLockScreen').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    function verifyKey() {
+      const userKey = document.getElementById('keyInput').value.trim().toUpperCase();
+      
+      const usedKeys = JSON.parse(localStorage.getItem('usedEduKeys') || "[]");
+      if (usedKeys.includes(userKey)) {
+        alert("Yeh key pehle hi use ho chuki hai! Kripya nayi key generate karein.");
         return;
       }
+
+      // Unique Key Pattern Verification: ABHI-XXXX-YYYZZ
+      const parts = userKey.split('-');
+      if (parts.length === 3 && parts[0] === "ABHI" && parts[1].length === 4 && parts[2].length >= 4) {
+        const numPart = parseInt(parts[2].slice(0, -2));
+        
+        if (!isNaN(numPart) && numPart % 7 === 0 && numPart >= 70 && numPart <= 490) {
+          usedKeys.push(userKey);
+          localStorage.setItem('usedEduKeys', JSON.stringify(usedKeys));
+          localStorage.setItem('eduHubUnlockedTime', new Date().getTime());
+          
+          document.getElementById('keyLockScreen').style.display = 'none';
+          document.body.style.overflow = 'auto';
+          alert("Unique Key Verified! Ab aap 24 ghante tak sabhi batches use kar sakte hain.");
+          return;
+        }
+      }
+
+      alert("Galat ya Invalid Key! Kripya 'Generate Key' par click karke apni nayi key layein.");
     }
 
-    alert("Galat ya Invalid Key! Kripya 'Generate Key' par click karke apni nayi key layein.");
-  }
-
-  // Sabhi links ko alag tab ke bajaye website ke andar kholne ka code
-  document.querySelectorAll('.open-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      const url = this.getAttribute('href');
-      const cardTitle = this.parentElement.querySelector('h3').innerText;
-      
-      document.getElementById('viewerTitle').innerText = cardTitle;
-      document.getElementById('viewerFrame').src = url;
-      document.getElementById('inAppViewer').style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  function closeViewer() {
-    document.getElementById('inAppViewer').style.display = 'none';
-    document.getElementById('viewerFrame').src = "";
-    document.body.style.overflow = 'auto';
-  }
-</script>
-  
-
-</body>
-        </html>
-        
+    // Smart Link Handler: run.app links direct naye tab mein khulenge, baaki site ke andar
+    document.querySelectorAll('.open-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const url = this.getAttribute('href
