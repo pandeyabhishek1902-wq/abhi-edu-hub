@@ -559,58 +559,69 @@
   <footer class="footer">
     Open - FREE dabao aur testing popup dekho • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
   </footer>
+<script>
+  window.addEventListener('DOMContentLoaded', function() {
+    const savedTime = localStorage.getItem('eduHubUnlockedTime');
+    const now = new Date().getTime();
+    
+    if (!savedTime || (now - savedTime >= 86400000)) {
+      document.getElementById('keyLockScreen').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+  });
 
-  <script>
-    function getExpectedKey() {
-      const d = new Date();
-      const dateNum = d.getDate() + (d.getMonth() + 1) * 31;
-      return "ABHI-" + (dateNum * 786) + "-FREE";
+  function verifyKey() {
+    const userKey = document.getElementById('keyInput').value.trim().toUpperCase();
+    
+    // Check karein ki key pehle use toh nahi ho chuki (One-time use per device)
+    const usedKeys = JSON.parse(localStorage.getItem('usedEduKeys') || "[]");
+    if (usedKeys.includes(userKey)) {
+      alert("Yeh key pehle hi use ho chuki hai! Kripya nayi key generate karein.");
+      return;
     }
 
-    window.addEventListener('DOMContentLoaded', function() {
-      const savedTime = localStorage.getItem('eduHubUnlockedTime');
-      const now = new Date().getTime();
+    // Unique Key Pattern Verification: ABHI-XXXX-YYYZZ
+    const parts = userKey.split('-');
+    if (parts.length === 3 && parts[0] === "ABHI" && parts[1].length === 4 && parts[2].length >= 4) {
+      const numPart = parseInt(parts[2].slice(0, -2)); // Aakhri 2 letters hatakar number nikalein
       
-      if (!savedTime || (now - savedTime >= 86400000)) {
-        document.getElementById('keyLockScreen').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-      }
-    });
-
-    function verifyKey() {
-      const userKey = document.getElementById('keyInput').value.trim();
-      const validKey = getExpectedKey();
-
-      if (userKey === validKey) {
+      // Secret formula check (7 se divide hona chahiye aur valid range mein hona chahiye)
+      if (!isNaN(numPart) && numPart % 7 === 0 && numPart >= 70 && numPart <= 490) {
+        usedKeys.push(userKey);
+        localStorage.setItem('usedEduKeys', JSON.stringify(usedKeys));
         localStorage.setItem('eduHubUnlockedTime', new Date().getTime());
+        
         document.getElementById('keyLockScreen').style.display = 'none';
         document.body.style.overflow = 'auto';
-        alert("Website Unlocked! Ab aap 24 ghante tak sabhi batches use kar sakte hain.");
-      } else {
-        alert("Galat Key! Kripya 'Generate Key' par click karke aaj ki nayi key layein.");
+        alert("Unique Key Verified! Ab aap 24 ghante tak sabhi batches use kar sakte hain.");
+        return;
       }
     }
 
-    // Sabhi links ko alag tab ke bajaye website ke andar kholne ka code
-    document.querySelectorAll('.open-btn').forEach(btn => {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        const url = this.getAttribute('href');
-        const cardTitle = this.parentElement.querySelector('h3').innerText;
-        
-        document.getElementById('viewerTitle').innerText = cardTitle;
-        document.getElementById('viewerFrame').src = url;
-        document.getElementById('inAppViewer').style.display = 'flex';
-        document.body.style.overflow = 'hidden';
-      });
-    });
+    alert("Galat ya Invalid Key! Kripya 'Generate Key' par click karke apni nayi key layein.");
+  }
 
-    function closeViewer() {
-      document.getElementById('inAppViewer').style.display = 'none';
-      document.getElementById('viewerFrame').src = "";
-      document.body.style.overflow = 'auto';
-    }
-  </script>
+  // Sabhi links ko alag tab ke bajaye website ke andar kholne ka code
+  document.querySelectorAll('.open-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const url = this.getAttribute('href');
+      const cardTitle = this.parentElement.querySelector('h3').innerText;
+      
+      document.getElementById('viewerTitle').innerText = cardTitle;
+      document.getElementById('viewerFrame').src = url;
+      document.getElementById('inAppViewer').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeViewer() {
+    document.getElementById('inAppViewer').style.display = 'none';
+    document.getElementById('viewerFrame').src = "";
+    document.body.style.overflow = 'auto';
+  }
+</script>
+  
 
 </body>
         </html>
