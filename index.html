@@ -224,8 +224,13 @@
       margin-bottom: 14px;
     }
 
-    .circle { border-radius: 50%; }
-    .rounded-sq { border-radius: 16px; }
+    .circle {
+      border-radius: 50%;
+    }
+
+    .rounded-sq {
+      border-radius: 16px;
+    }
 
     .bg-purple { background-color: #7e3af2; color: #ffffff; }
     .bg-dark-pw { background-color: #0b0d0e; border: 1px solid #2d3339; color: #a855f7; }
@@ -256,8 +261,7 @@
       width: 100%;
       background-color: #16a34a;
       color: #ffffff;
-      border: none;
-      cursor: pointer;
+      text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       padding: 10px;
@@ -277,64 +281,6 @@
       color: #22c55e;
       line-height: 1.6;
       padding: 10px 6px 24px;
-    }
-
-    /* In-App Modal Viewer */
-    .viewer-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background-color: #0b0d0e;
-      z-index: 9999;
-      flex-direction: column;
-    }
-
-    .viewer-modal.active {
-      display: flex;
-    }
-
-    .viewer-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background-color: #121517;
-      border-bottom: 1px solid #22272b;
-      padding: 10px 14px;
-      gap: 10px;
-    }
-
-    .close-viewer-btn {
-      background-color: #dc2626;
-      color: #ffffff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .viewer-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #22c55e;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .fallback-link {
-      font-size: 11px;
-      color: #38bdf8;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-
-    .viewer-frame {
-      flex: 1;
-      width: 100%;
-      border: none;
-      background-color: #ffffff;
     }
   </style>
 </head>
@@ -362,15 +308,15 @@
         <p>Sab Notes, Updates aur Links Yahi Milenge</p>
       </div>
     </div>
-    <a id="tgChannelBtn" href="#" target="_blank" rel="noopener noreferrer" class="tg-btn">Join Telegram Channel</a>
+    <a id="tg-link" href="#" target="_blank" rel="noopener noreferrer" class="tg-btn">Join Telegram Channel</a>
     <div class="tg-handle">@pandey7406</div>
   </section>
 
   <!-- Feature Pills -->
   <div class="badges-row">
-    <span class="status-pill">IN-APP VIEWER</span>
+    <span class="status-pill">TEST MODE • FREE</span>
     <span class="status-pill">No Fees</span>
-    <span class="status-pill">Popup Blocked</span>
+    <span class="status-pill">No Hidden Charges</span>
     <span class="status-pill">Sab Free</span>
   </div>
 
@@ -380,103 +326,337 @@
     <span>External Links</span>
   </h2>
 
-  <!-- Server Cards Grid (Auto-generated from exact data below) -->
-  <main id="cardsGrid" class="grid"></main>
+  <!-- Server Cards Grid -->
+  <main class="grid">
+
+    <!-- 1. RWA Main -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">RWA</div>
+      <h3>RWA Main</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-1" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 2. RWA Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">R1</div>
+      <h3>RWA Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-2" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 3. RWA Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">R2</div>
+      <h3>RWA Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-3" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 4. RWA Server 3 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">R3</div>
+      <h3>RWA Server 3</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-4" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 5. RWA Server 4 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-purple">R4</div>
+      <h3>RWA Server 4</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-5" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 6. PW Main -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-dark-pw">PW</div>
+      <h3>PW Main</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-6" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 7. PW Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-dark-pw">P1</div>
+      <h3>PW Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-7" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 8. PW Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-dark-pw">P2</div>
+      <h3>PW Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-8" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 9. PW Server 3 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-dark-pw">P3</div>
+      <h3>PW Server 3</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-9" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 10. Next Toppers 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-pink">NT1</div>
+      <h3>Next Toppers 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-10" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 11. Next Toppers 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-pink">NT2</div>
+      <h3>Next Toppers 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-11" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 12. Selection Ways 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-indigo">SW1</div>
+      <h3>Selection Ways 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-12" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 13. Selection Ways 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-indigo">SW2</div>
+      <h3>Selection Ways 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-13" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 14. Vidyagram Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-teal">V1</div>
+      <h3>Vidyagram Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-14" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 15. Vidyagram Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-lime">V2</div>
+      <h3>Vidyagram Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-15" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 16. Vidyagram Server 3 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-teal">V3</div>
+      <h3>Vidyagram Server 3</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-16" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 17. Vidyagram Server 4 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-lime">V4</div>
+      <h3>Vidyagram Server 4</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-17" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 18. Vidyagram Server 5 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-teal">V5</div>
+      <h3>Vidyagram Server 5</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-18" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 19. CDS Journey Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-blue">CJ1</div>
+      <h3>CDS Journey 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-19" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 20. CDS Journey Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-blue">CJ2</div>
+      <h3>CDS Journey 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-20" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 21. Disha Online Classes -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-popular">Popular</span>
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-orange">DOC</div>
+      <h3>Disha Online</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-21" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 22. Eduteria -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-green">EDU</div>
+      <h3>Eduteria</h3>
+      <div class="card-sub">ALL BATCHES • LIVE</div>
+      <a id="link-22" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 23. Yes Officer -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-orange">YO</div>
+      <h3>Yes Officer</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-23" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 24. PARMAR Academy -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar circle bg-orange">PA</div>
+      <h3>PARMAR Academy</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-24" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 25. Career Will Server 1 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-blue">C1</div>
+      <h3>Career Will Server 1</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-25" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+    <!-- 26. Career Will Server 2 -->
+    <div class="card">
+      <div class="card-tags">
+        <span class="tag-free">FREE</span>
+      </div>
+      <div class="avatar rounded-sq bg-green">C2</div>
+      <h3>Career Will Server 2</h3>
+      <div class="card-sub">TEST MODE • FREE</div>
+      <a id="link-26" href="#" target="_blank" class="open-btn">Open - FREE</a>
+    </div>
+
+  </main>
 
   <!-- Footer -->
   <footer class="footer">
-    Open - FREE dabao aur apni hi app mein padhai karo • Sab Kuch Free Hai Bhai!
+    Open - FREE dabao aur testing popup dekho • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
   </footer>
 
-  <!-- Fullscreen In-App Viewer Modal -->
-  <div id="viewerModal" class="viewer-modal">
-    <div class="viewer-topbar">
-      <button class="close-viewer-btn" onclick="closeInApp()">← Back</button>
-      <div id="viewerTitle" class="viewer-title">Loading...</div>
-      <a id="fallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="fallback-link">External ↗</a>
-    </div>
-    <iframe id="viewerFrame" class="viewer-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" allowfullscreen></iframe>
-  </div>
-
   <script>
-    // Telegram exact link
-    document.getElementById('tgChannelBtn').href = "https://" + "t.me/pandey7406";
+    const links = {
+      'tg-link': ['https://', 't.me/pandey7406'],
+      'link-1':  ['https://', 'asmultiverse.org/rwa'],
+      'link-2':  ['https://', 'ais-pre-k5g4uzinviiplmkscubkv4-258385500815.asia-southeast1.run.app/'],
+      'link-3':  ['https://', 'ais-pre-sahux4ftxq4r665kbj72hl-258385500815.asia-southeast1.run.app/'],
+      'link-4':  ['https://', 'ais-pre-gjuw37brfci2ztbim3fdsv-679739393710.asia-northeast1.run.app/'],
+      'link-5':  ['https://', 'rwa.spidyuniverse.in/'],
+      'link-6':  ['https://', 'stream.aryavidya.cc/'],
+      'link-7':  ['https://', 'ais-pre-lszrkshrydkqugvpjpsbk6-258385500815.asia-southeast1.run.app/'],
+      'link-8':  ['https://', 'ais-pre-2zoxrt2ii23y73frwcbcre-957348831506.asia-east1.run.app/'],
+      'link-9':  ['https://', 'ais-pre-bpsdhwvdayli22rbovtljc-679739393710.asia-northeast1.run.app/'],
+      'link-10': ['https://', 'ais-pre-umujblkwaeehdukfpbypbj-814699314936.asia-northeast1.run.app/'],
+      'link-11': ['https://', 'nexttoppers.devcoderz.xyz/'],
+      'link-12': ['https://', 'ais-pre-gjuw37brfci2ztbim3fdsv-679739393710.asia-northeast1.run.app/'],
+      'link-13': ['https://', 'ais-pre-tlbnalc3gwpnwrten55id2-814699314936.asia-northeast1.run.app/'],
+      'link-14': ['https://', 'ais-pre-5x42qpgqohzt6ihsvlmvht-188347790817.asia-east1.run.app/'],
+      'link-15': ['https://', 'ais-pre-dfbxvvdgkiqif27xnafpv3-814699314936.asia-northeast1.run.app/'],
+      'link-16': ['https://', 'ais-pre-kteiya3j2enuhs2ex6q4ne-302179057623.asia-east1.run.app/'],
+      'link-17': ['https://', 'ais-pre-7q3tbixt2j324eypjspdgj-258385500815.asia-southeast1.run.app/'],
+      'link-18': ['https://', 'ais-pre-jpv7y56j375nathfyz4ug3-983189605005.asia-northeast1.run.app/'],
+      'link-19': ['https://', 'ais-pre-kmhaeoir3ukrjkhscfuvcv-1033507210970.asia-east1.run.app/'],
+      'link-20': ['https://', 'ais-pre-j6xk64xqssyxmwfm4fc6qj-258385500815.asia-southeast1.run.app/'],
+      'link-21': ['https://', 'ais-pre-payqcr4rqmqkbtmcyq3s6b-404867522864.asia-southeast1.run.app/'],
+      'link-22': ['https://', 'ais-pre-dp2nac2j7suvesmh6nvoua-679739393710.asia-northeast1.run.app/'],
+      'link-23': ['https://', 'ais-pre-p4453aw4ko4js3ovlndl65-480195727771.asia-northeast1.run.app/'],
+      'link-24': ['https://', 'ais-pre-mcoks5bf3wd4cirbz3nv6t-737969307990.asia-southeast1.run.app/'],
+      'link-25': ['http://',  'pwnexus.eu.cc/career-will'],
+      'link-26': ['http://',  'cw.studybeepro.site/']
+    };
 
-    // All 26 exact servers & links
-    const servers = [
-      { name: "RWA Main", code: "RWA", shape: "circle", bg: "bg-purple", popular: true, sub: "TEST MODE • FREE", url: "https://" + "asmultiverse.org/rwa" },
-      { name: "RWA Server 1", code: "R1", shape: "circle", bg: "bg-purple", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-k5g4uzinviiplmkscubkv4-258385500815.asia-southeast1.run.app/" },
-      { name: "RWA Server 2", code: "R2", shape: "circle", bg: "bg-purple", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-sahux4ftxq4r665kbj72hl-258385500815.asia-southeast1.run.app/" },
-      { name: "RWA Server 3", code: "R3", shape: "circle", bg: "bg-purple", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-gjuw37brfci2ztbim3fdsv-679739393710.asia-northeast1.run.app/" },
-      { name: "RWA Server 4", code: "R4", shape: "circle", bg: "bg-purple", popular: false, sub: "TEST MODE • FREE", url: "https://" + "rwa.spidyuniverse.in/" },
-
-      { name: "PW Main", code: "PW", shape: "circle", bg: "bg-dark-pw", popular: true, sub: "TEST MODE • FREE", url: "https://" + "stream.aryavidya.cc/" },
-      { name: "PW Server 1", code: "P1", shape: "circle", bg: "bg-dark-pw", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-lszrkshrydkqugvpjpsbk6-258385500815.asia-southeast1.run.app/" },
-      { name: "PW Server 2", code: "P2", shape: "circle", bg: "bg-dark-pw", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-2zoxrt2ii23y73frwcbcre-957348831506.asia-east1.run.app/" },
-      { name: "PW Server 3", code: "P3", shape: "circle", bg: "bg-dark-pw", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-bpsdhwvdayli22rbovtljc-679739393710.asia-northeast1.run.app/" },
-
-      { name: "Next Toppers 1", code: "NT1", shape: "rounded-sq", bg: "bg-pink", popular: true, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-umujblkwaeehdukfpbypbj-814699314936.asia-northeast1.run.app/" },
-      { name: "Next Toppers 2", code: "NT2", shape: "rounded-sq", bg: "bg-pink", popular: false, sub: "TEST MODE • FREE", url: "https://" + "nexttoppers.devcoderz.xyz/" },
-
-      { name: "Selection Ways 1", code: "SW1", shape: "rounded-sq", bg: "bg-indigo", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-gjuw37brfci2ztbim3fdsv-679739393710.asia-northeast1.run.app/" },
-      { name: "Selection Ways 2", code: "SW2", shape: "rounded-sq", bg: "bg-indigo", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-tlbnalc3gwpnwrten55id2-814699314936.asia-northeast1.run.app/" },
-
-      { name: "Vidyagram Server 1", code: "V1", shape: "rounded-sq", bg: "bg-teal", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-5x42qpgqohzt6ihsvlmvht-188347790817.asia-east1.run.app/" },
-      { name: "Vidyagram Server 2", code: "V2", shape: "rounded-sq", bg: "bg-lime", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-dfbxvvdgkiqif27xnafpv3-814699314936.asia-northeast1.run.app/" },
-      { name: "Vidyagram Server 3", code: "V3", shape: "rounded-sq", bg: "bg-teal", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-kteiya3j2enuhs2ex6q4ne-302179057623.asia-east1.run.app/" },
-      { name: "Vidyagram Server 4", code: "V4", shape: "rounded-sq", bg: "bg-lime", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-7q3tbixt2j324eypjspdgj-258385500815.asia-southeast1.run.app/" },
-      { name: "Vidyagram Server 5", code: "V5", shape: "rounded-sq", bg: "bg-teal", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-jpv7y56j375nathfyz4ug3-983189605005.asia-northeast1.run.app/" },
-
-      { name: "CDS Journey 1", code: "CJ1", shape: "circle", bg: "bg-blue", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-kmhaeoir3ukrjkhscfuvcv-1033507210970.asia-east1.run.app/" },
-      { name: "CDS Journey 2", code: "CJ2", shape: "circle", bg: "bg-blue", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-j6xk64xqssyxmwfm4fc6qj-258385500815.asia-southeast1.run.app/" },
-
-      { name: "Disha Online", code: "DOC", shape: "circle", bg: "bg-orange", popular: true, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-payqcr4rqmqkbtmcyq3s6b-404867522864.asia-southeast1.run.app/" },
-      { name: "Eduteria", code: "EDU", shape: "circle", bg: "bg-green", popular: false, sub: "ALL BATCHES • LIVE", url: "https://" + "ais-pre-dp2nac2j7suvesmh6nvoua-679739393710.asia-northeast1.run.app/" },
-      { name: "Yes Officer", code: "YO", shape: "rounded-sq", bg: "bg-orange", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-p4453aw4ko4js3ovlndl65-480195727771.asia-northeast1.run.app/" },
-      { name: "PARMAR Academy", code: "PA", shape: "circle", bg: "bg-orange", popular: false, sub: "TEST MODE • FREE", url: "https://" + "ais-pre-mcoks5bf3wd4cirbz3nv6t-737969307990.asia-southeast1.run.app/" },
-
-      { name: "Career Will Server 1", code: "C1", shape: "rounded-sq", bg: "bg-blue", popular: false, sub: "TEST MODE • FREE", url: "http://" + "pwnexus.eu.cc/career-will" },
-      { name: "Career Will Server 2", code: "C2", shape: "rounded-sq", bg: "bg-green", popular: false, sub: "TEST MODE • FREE", url: "http://" + "cw.studybeepro.site/" }
-    ];
-
-    const grid = document.getElementById('cardsGrid');
-    servers.forEach((s) => {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.innerHTML = `
-        <div class="card-tags">
-          ${s.popular ? '<span class="tag-popular">Popular</span>' : ''}
-          <span class="tag-free">FREE</span>
-        </div>
-        <div class="avatar ${s.shape} ${s.bg}">${s.code}</div>
-        <h3>${s.name}</h3>
-        <div class="card-sub">${s.sub}</div>
-        <button class="open-btn">Open - FREE</button>
-      `;
-      card.querySelector('.open-btn').addEventListener('click', () => openInApp(s.name, s.url));
-      grid.appendChild(card);
-    });
-
-    const modal = document.getElementById('viewerModal');
-    const frame = document.getElementById('viewerFrame');
-    const titleEl = document.getElementById('viewerTitle');
-    const fallbackEl = document.getElementById('fallbackLink');
-
-    function openInApp(name, url) {
-      titleEl.textContent = name;
-      fallbackEl.href = url;
-      frame.src = url;
-      modal.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeInApp() {
-      modal.classList.remove('active');
-      frame.src = 'about:blank';
-      document.body.style.overflow = '';
-    }
-  </script>
-
-</body>
-        </html>
-    
+    for (const [id, parts] of Object.entries(links)) {
+      const el = document.getElementById(id);
+      if (
