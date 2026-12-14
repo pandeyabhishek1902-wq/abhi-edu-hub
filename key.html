@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aapki Key</title>
+  <style>
+    body { background:#0b0d0e; color:#fff; font-family:sans-serif; text-align:center; padding:40px 16px; }
+    .box { background:#121517; border:1px solid #22272b; border-radius:16px; padding:24px; max-width:400px; margin:auto; }
+    .key { background:#162032; color:#22c55e; font-size:22px; font-weight:bold; padding:15px; border-radius:10px; margin:20px 0; border:1px dashed #22c55e; }
+    button { background:#16a34a; color:#fff; border:none; padding:12px; width:100%; border-radius:10px; font-size:16px; font-weight:bold; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Aapki Aaj Ki Key</h2>
+    <p style="color:#9ca3af; font-size:14px;">Is key ko copy karein aur website par jakar daalein.</p>
+    <div class="key" id="myKey">Loading...</div>
+    <button onclick="copy()">Key Copy Karein</button>
+  </div>
+  <script>
+    const d = new Date();
+    const k = "ABHI-" + ((d.getDate() + (d.getMonth() + 1) * 31) * 786) + "-FREE";
+    document.getElementById('myKey').innerText = k;
+    function copy() {
+      navigator.clipboard.writeText(k);
+      alert("Key Copy Ho Gayi! Ab wapas website par jayein.");
+    }
+  </script>
+</body>
+</html>
