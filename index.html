@@ -545,65 +545,15 @@
       <a href="http://pwnexus.eu.cc/career-will" target="_blank" class="open-btn">Open - FREE</a>
     </div>
 
-    <script>
-  // 1. Key Lock Check (Default Visible se turant check karega)
-  (function checkUnlock() {
-    const savedTime = localStorage.getItem('eduHubUnlockedTime');
-    const now = new Date().getTime();
-    if (savedTime && (now - savedTime < 86400000)) {
-      document.getElementById('keyLockScreen').style.display = 'none';
-      document.body.style.overflow = 'auto';
-    } else {
-      document.getElementById('keyLockScreen').style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    }
-  })();
+       </main>
 
-  // 2. Unique Key Verify
-  function verifyKey() {
-    const userKey = document.getElementById('keyInput').value.trim().toUpperCase();
-    const parts = userKey.split('-');
-    if (parts.length === 3 && parts[0] === "ABHI" && parts[1].length === 4 && parts[2].length >= 4) {
-      const numPart = parseInt(parts[2].slice(0, -2));
-      if (!isNaN(numPart) && numPart % 7 === 0 && numPart >= 70 && numPart <= 490) {
-        localStorage.setItem('eduHubUnlockedTime', new Date().getTime());
-        document.getElementById('keyLockScreen').style.display = 'none';
-        document.body.style.overflow = 'auto';
-        alert("Website Unlocked!");
-        return;
-      }
-    }
-    alert("Galat Key! Kripya 'Generate Key' par click karke nayi key layein.");
-  }
+  <!-- Footer -->
+  <footer class="footer">
+    Open - FREE dabao aur testing popup dekho • Koi MOD APK nahi, sirf FREE padhai • Sab Kuch Free Hai Bhai!
+  </footer>
 
-  // 3. Smart Link Handler (run.app links direct naye tab mein, baaki andar)
-  document.querySelectorAll('.open-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      const url = this.getAttribute('href');
-      const cardTitle = this.parentElement.querySelector('h3').innerText;
-
-      // Agar link mein run.app hai toh error screen se bachne ke liye direct naye tab mein kholein
-      if (url.includes('run.app')) {
-        window.open(url, '_blank');
-        return;
-      }
-      
-      // Baaki sabhi websites ko apni site ke andar kholein
-      document.getElementById('viewerTitle').innerText = cardTitle;
-      document.getElementById('viewerFrame').src = url;
-      document.getElementById('externalOpenBtn').href = url;
-      document.getElementById('inAppViewer').style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-    });
-  });
-
-  function closeViewer() {
-    document.getElementById('inAppViewer').style.display = 'none';
-    document.getElementById('viewerFrame').src = "";
-    document.body.style.overflow = 'auto';
-  }
-    </script>
+</body>
+</html>
     
 
     <!-- 26. Career Will Server 2 -->
